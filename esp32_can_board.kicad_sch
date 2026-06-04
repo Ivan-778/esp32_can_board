@@ -1,4 +1,28 @@
-/* KiCad schematic file (human-readable netlist style). This file is provided for KiCad 10.0.3 as the project schematic file.\n\nNote: Если KiCad не откроет файл автоматически (из-за несовпадения внутреннего формата), используйте README.md и BOM.csv как источник для воссоздания схемы в Eeschema.\n*/\n\n# NETLIST / SCHEMATIC - ESP32 CAN BOARD\n# Version: 1.0\n# Generated: 2026-06-04\n\n# Power input\nVIN_IN: connector VIN (2-pin) - input 5-12V\nGND: ground net\n3V3_NET: regulated 3.3V from TPS82140\n\n# Power converter - TPS82140\nTPS82140 VIN -> VIN_IN\nTPS82140 GND -> GND\nTPS82140 VOUT -> 3V3_NET\nC_IN: 10uF (input) between VIN and GND near TPS82140\nC_IN_BYPASS: 100nF between VIN and GND near TPS82140\nL: inductor per datasheet (e.g., 2.2uH)\nC_OUT: 22uF between 3V3_NET and GND near TPS82140\nC_OUT_BYPASS: 100nF between 3V3_NET and GND near TPS82140\n\n# ESP32-WROOM-32U module (module pins used)\nESP32 VCC -> 3V3_NET\nESP32 GND -> GND\nESP32 EN -> R_EN_PULL (10k) -> 3V3_NET\nESP32 EN -> C_EN (100nF) -> GND\nSW_EN -> between ESP32 EN and GND (momentary pushbutton)
+# NETLIST / SCHEMATIC - ESP32 CAN BOARD
+# Version: 1.0
+# Generated: 2026-06-04
+
+# Power input
+VIN_IN: connector VIN (2-pin) - input 5-12V
+GND: ground net
+3V3_NET: regulated 3.3V from TPS82140
+
+# Power converter - TPS82140
+TPS82140 VIN -> VIN_IN
+TPS82140 GND -> GND
+TPS82140 VOUT -> 3V3_NET
+C_IN: 10uF (input) between VIN and GND near TPS82140
+C_IN_BYPASS: 100nF between VIN and GND near TPS82140
+L: inductor per datasheet (e.g., 2.2uH)
+C_OUT: 22uF between 3V3_NET and GND near TPS82140
+C_OUT_BYPASS: 100nF between 3V3_NET and GND near TPS82140
+
+# ESP32-WROOM-32U module (module pins used)
+ESP32 VCC -> 3V3_NET
+ESP32 GND -> GND
+ESP32 EN -> R_EN_PULL (10k) -> 3V3_NET
+ESP32 EN -> C_EN (100nF) -> GND
+SW_EN -> between ESP32 EN and GND (momentary pushbutton)
 ESP32 IO0 -> R_IO0_PULL (10k) -> 3V3_NET
 ESP32 IO0 -> C_IO0 (100nF) -> GND
 SW_IO0 -> between ESP32 IO0 and GND (momentary pushbutton)
