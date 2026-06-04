@@ -1,0 +1,22 @@
+Designator,Qty,Value,Part,Footprint,Manufacturer,MPN,Notes
+ESP32,1,ESP32-WROOM-32U,ESP32 module,ESP32-WROOM-32U_25x18mm,Espressif,ESP32-WROOM-32U,Module, castellated
+U1,1,TPS82140,Step-down regulator,SOT-23-6,TPS82140,Texas Instruments,TPS82140,Check package and variant
+U2,1,SIT65HVD230,CAN transceiver,SOIC-8,SIT65HVD230,STMicroelectronics,SIT65HVD230,
+L1,1,2.2uH,Power inductor,1210?,Generic,Ind-2.2uH,Per TPS82140 datasheet
+C_IN,1,10uF,Capacitor,0805,Generic,10uF_0805,Input capacitor near VIN
+C_IN_BYP,1,100nF,Capacitor,0603,Generic,0.1uF_0603,Input bypass
+C_OUT,1,22uF,Capacitor,0805,Generic,22uF_0805,Output cap near TPS82140
+C_OUT_BYP,1,100nF,Capacitor,0603,Generic,0.1uF_0603,Output bypass
+C_EN,1,100nF,Capacitor,0603,Generic,0.1uF_0603,EN filter
+C_IO0,1,100nF,Capacitor,0603,Generic,0.1uF_0603,IO0 filter
+R_EN,1,10k,Resistor,0603,Generic,10k_0603,EN pull-up
+R_IO0,1,10k,Resistor,0603,Generic,10k_0603,IO0 pull-up
+R_TERM,1,120,Resistor,1206,Generic,120R_1%,CAN terminator (place near transceiver)
+R_CAN1,2,27,Resistor,0603,Generic,27R_0603,CAN series resistors (optional)
+SW_EN,1,Button,momentary,PH_SWITCH,Generic,SW_TACT,Reset button
+SW_IO0,1,Button,momentary,PH_SWITCH,Generic,SW_TACT,Boot button
+J_PROG,1,4-pin,Header,1x4_2.54mm,Generic,HEADER_1x4,Prog header: 5V, GND, TXD, RXD
+J_VIN,1,2-pin,Connector,2-pin_term,Generic,CONN_2,Power input 5-12V
+J_CAN,1,2-pin,Connector,2-pin_term,Generic,CONN_2,CAN bus connector
+LED_PWR,1,LED,Green,LED_0805,Generic,LED_0805,Power indicator
+R_LED,1,4.7k,Resistor,0603,Generic,4k7_0603,LED series resistor
