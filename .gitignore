@@ -7,3 +7,4 @@ __pycache__/
 *.lck
 tmp/
 *.log
+esp32_can_board-backups/
