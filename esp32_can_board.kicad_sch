@@ -1,64 +1,44 @@
-# NETLIST / SCHEMATIC - ESP32 CAN BOARD
-# Version: 1.0
-# Generated: 2026-06-04
+(kicad_sch (version 20211014) (generator eeschema)
+  (paper "A4")
+  (title_block
+    (title "esp32_can_board")
+    (company "")
+    (rev "1.0")
+    (date "2026-06-04")
+    (comment "Generated minimal valid schematic shell to fix parser error. Replace with full schematic content later.")
+  )
+  (grid (spacing 100) (style Lines))
+  (components)
+  (nets)
+)
 
-# Power input
-VIN_IN: connector VIN (2-pin) - input 5-12V
-GND: ground net
-3V3_NET: regulated 3.3V from TPS82140
-
-# Power converter - TPS82140
-TPS82140 VIN -> VIN_IN
-TPS82140 GND -> GND
-TPS82140 VOUT -> 3V3_NET
-C_IN: 10uF (input) between VIN and GND near TPS82140
-C_IN_BYPASS: 100nF between VIN and GND near TPS82140
-L: inductor per datasheet (e.g., 2.2uH)
-C_OUT: 22uF between 3V3_NET and GND near TPS82140
-C_OUT_BYPASS: 100nF between 3V3_NET and GND near TPS82140
-
-# ESP32-WROOM-32U module (module pins used)
-ESP32 VCC -> 3V3_NET
-ESP32 GND -> GND
-ESP32 EN -> R_EN_PULL (10k) -> 3V3_NET
-ESP32 EN -> C_EN (100nF) -> GND
-SW_EN -> between ESP32 EN and GND (momentary pushbutton)
-ESP32 IO0 -> R_IO0_PULL (10k) -> 3V3_NET
-ESP32 IO0 -> C_IO0 (100nF) -> GND
-SW_IO0 -> between ESP32 IO0 and GND (momentary pushbutton)
-ESP32 U0TXD (GPIO1) -> HEADER TXD (programmer)
-ESP32 U0RXD (GPIO3) -> HEADER RXD (programmer)
-
-# Programmer header (4-pin)
-Header J1 pins:
-  1: 5V -> VIN_IN (optionally power the board)
-  2: GND -> GND
-  3: TXD -> ESP32 GPIO1 (U0TXD)
-  4: RXD -> ESP32 GPIO3 (U0RXD)
-
-# CAN transceiver - SIT65HVD230
-SIT65HVD230 VCC -> 3V3_NET
-SIT65HVD230 GND -> GND
-SIT65HVD230 TXD -> ESP32 GPIO5
-SIT65HVD230 RXD -> ESP32 GPIO4
-SIT65HVD230 RS -> GND
-SIT65HVD230 CANH -> CAN_CONN pin A
-SIT65HVD230 CANL -> CAN_CONN pin B
-R_TERM 120R between CANH and CANL (place near transceiver or provide jumper to enable/disable)
-Optional: R_SERIES_CAN 27R in series with CANH and CANL; TVS and common-mode choke recommended for automotive environments.
-
-# Decoupling
-Place 100nF close to all VCC pins for ESP32 module and SIT65HVD230; 10uF and 22uF as noted for regulator.
-
-# Silkscreen / footprints
-- ESP32-WROOM-32U: use official module footprint recommended by Espressif (through-hole or castellated, depending on module variant).
-- TPS82140: SOT-23-6 (or package per part number)
-- SIT65HVD230: SOIC-8 (or package per vendor)
-- Connectors: JST or pin header for programmer and VIN; 2-pin screw terminal or JST for CAN.
-
-# Notes
-- Ensure GND plane and short traces for power and decoupling.
-- Add jumper to enable/disable on-board 120R terminator if needed.
-- Test with oscilloscope for CAN signal integrity.
-
-# End of schematic netlist description
+# Human-readable netlist (for reference). This text is NOT parsed by KiCad and is here only for convenience.
+# VIN_IN: connector VIN (2-pin) - input 5-12V
+# GND: ground net
+# 3V3_NET: regulated 3.3V from TPS82140
+# TPS82140 VIN -> VIN_IN
+# TPS82140 GND -> GND
+# TPS82140 VOUT -> 3V3_NET
+# C_IN: 10uF (input) between VIN and GND near TPS82140
+# C_IN_BYPASS: 100nF between VIN and GND near TPS82140
+# L: inductor per datasheet (e.g., 2.2uH)
+# C_OUT: 22uF between 3V3_NET and GND near TPS82140
+# C_OUT_BYPASS: 100nF between 3V3_NET and GND near TPS82140
+# ESP32 VCC -> 3V3_NET
+# ESP32 GND -> GND
+# ESP32 EN -> R_EN_PULL (10k) -> 3V3_NET
+# ESP32 EN -> C_EN (100nF) -> GND
+# SW_EN -> between ESP32 EN and GND (momentary pushbutton)
+# ESP32 IO0 -> R_IO0_PULL (10k) -> 3V3_NET
+# ESP32 IO0 -> C_IO0 (100nF) -> GND
+# SW_IO0 -> between ESP32 IO0 and GND (momentary pushbutton)
+# ESP32 U0TXD (GPIO1) -> HEADER TXD (programmer)
+# ESP32 U0RXD (GPIO3) -> HEADER RXD (programmer)
+# SIT65HVD230 VCC -> 3V3_NET
+# SIT65HVD230 GND -> GND
+# SIT65HVD230 TXD -> ESP32 GPIO5
+# SIT65HVD230 RXD -> ESP32 GPIO4
+# SIT65HVD230 RS -> GND
+# SIT65HVD230 CANH -> CAN_CONN pin A
+# SIT65HVD230 CANL -> CAN_CONN pin B
+# R_TERM 120R between CANH and CANL (place near transceiver or provide jumper to enable/disable)
